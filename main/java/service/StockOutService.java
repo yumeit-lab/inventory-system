@@ -36,7 +36,7 @@ public class StockOutService {
         if (ValidationUtil.isBlank(stockDate)) return ServiceResult.failure("出庫日は必須です");
 
         // --- 数量チェック（1以上） ---
-        if (quantity < 1) return ServiceResult.failure("数量は1以上の値を入力してください");
+        if (quantity < 0) return ServiceResult.failure("数量は1以上の値を入力してください"); // Bug: 0 が許容されてしまう
 
         // --- 日付フォーマットチェック（YYYY-MM-DD）---
         if (!ValidationUtil.isValidDate(stockDate))
