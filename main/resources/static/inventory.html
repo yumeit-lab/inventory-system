@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在庫照会 - 在庫管理システム</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <span class="nav-brand">在庫管理システム</span>
+        <a href="/">ホーム</a>
+        <a href="/products">商品マスタ</a>
+        <a href="/stock-in">入庫管理</a>
+        <a href="/stock-out">出庫管理</a>
+        <a href="/inventory" class="active">在庫照会</a>
+    </nav>
+
+    <main>
+        <h1 class="page-title">在庫照会</h1>
+
+        <div class="card">
+            <div class="action-bar">
+                <span id="count-label" style="font-size:13px; color:#666;">読み込み中...</span>
+                <button class="btn btn-secondary btn-sm" onclick="loadInventory()">更新</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>商品コード</th>
+                            <th>商品名</th>
+                            <th>単位</th>
+                            <th>累計入庫数</th>
+                            <th>累計出庫数</th>
+                            <th>現在庫数</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-tbody">
+                        <tr><td colspan="6" class="loading">読み込み中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top:12px; font-size:12px; color:#888;">
+                ※ 現在庫数が10以下の場合は赤色で表示されます
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/inventory.js"></script>
+</body>
+</html>

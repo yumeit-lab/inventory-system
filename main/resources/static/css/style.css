@@ -1,0 +1,327 @@
+/* ===== リセット & 基本設定 ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/* ===== ナビゲーション ===== */
+nav {
+    background-color: #2c3e50;
+    color: white;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+nav .nav-brand {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 20px 14px 0;
+    margin-right: 16px;
+    border-right: 1px solid #4a6580;
+    white-space: nowrap;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    padding: 14px 16px;
+    display: inline-block;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 13px;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #1a252f;
+    color: white;
+}
+
+/* ===== メインコンテンツ ===== */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* ===== ページタイトル ===== */
+.page-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #2c3e50;
+    color: #2c3e50;
+}
+
+/* ===== カード ===== */
+.card {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* ===== ボタン ===== */
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background-color: #2980b9;
+    color: white;
+}
+
+.btn-success {
+    background-color: #27ae60;
+    color: white;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+/* ===== テーブル ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    background-color: #ecf0f1;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid #bdc3c7;
+    white-space: nowrap;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f8f9fa;
+}
+
+/* 在庫数の色分け */
+.stock-low {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.stock-ok {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* ===== フォーム ===== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+.form-group label .required {
+    color: #e74c3c;
+    margin-left: 4px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 2px rgba(41,128,185,0.15);
+}
+
+select.form-control {
+    background-color: white;
+    cursor: pointer;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-hint {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* ===== アクションバー（一覧ページ上部） ===== */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* ===== フォームアクション（送信ボタンエリア） ===== */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+/* ===== メッセージ ===== */
+.message {
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.message-error {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
+.message-success {
+    background-color: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+}
+
+.message-hidden {
+    display: none;
+}
+
+/* ===== ローディング ===== */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    font-size: 14px;
+}
+
+/* ===== トップページ ===== */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 24px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dashboard-card .card-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card .card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+.dashboard-card .card-desc {
+    font-size: 12px;
+    color: #888;
+}
+
+/* ===== 空データ表示 ===== */
+.empty-message {
+    text-align: center;
+    padding: 32px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* ===== レスポンシブ対応 ===== */
+@media (max-width: 600px) {
+    main {
+        padding: 16px 12px;
+    }
+
+    nav a {
+        padding: 10px 10px;
+        font-size: 12px;
+    }
+
+    .page-title {
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在庫管理システム</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <span class="nav-brand">在庫管理システム</span>
+        <a href="/" class="active">ホーム</a>
+        <a href="/products">商品マスタ</a>
+        <a href="/stock-in">入庫管理</a>
+        <a href="/stock-out">出庫管理</a>
+        <a href="/inventory">在庫照会</a>
+    </nav>
+
+    <main>
+        <h1 class="page-title">在庫管理システム</h1>
+
+        <div class="dashboard">
+            <a href="/products" class="dashboard-card">
+                <div class="card-icon">📦</div>
+                <div class="card-title">商品マスタ</div>
+                <div class="card-desc">商品の登録・編集・削除</div>
+            </a>
+            <a href="/stock-in" class="dashboard-card">
+                <div class="card-icon">📥</div>
+                <div class="card-title">入庫管理</div>
+                <div class="card-desc">入庫記録の登録・一覧表示</div>
+            </a>
+            <a href="/stock-out" class="dashboard-card">
+                <div class="card-icon">📤</div>
+                <div class="card-title">出庫管理</div>
+                <div class="card-desc">出庫記録の登録・一覧表示</div>
+            </a>
+            <a href="/inventory" class="dashboard-card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">在庫照会</div>
+                <div class="card-desc">現在の在庫数を一覧表示</div>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2 style="font-size:15px; margin-bottom:12px; color:#2c3e50;">システム概要</h2>
+            <p style="font-size:13px; color:#555; line-height:1.8;">
+                このシステムは、事務用品などの在庫を管理するWebアプリケーションです。<br>
+                商品マスタへの商品登録、入庫・出庫の記録、現在の在庫数の確認ができます。<br>
+                出庫登録時は在庫不足のチェックが自動で行われます。
+            </p>
+        </div>
+    </main>
+</body>
+</html>

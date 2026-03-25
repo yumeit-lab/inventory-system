@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品マスタ - 在庫管理システム</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <span class="nav-brand">在庫管理システム</span>
+        <a href="/">ホーム</a>
+        <a href="/products" class="active">商品マスタ</a>
+        <a href="/stock-in">入庫管理</a>
+        <a href="/stock-out">出庫管理</a>
+        <a href="/inventory">在庫照会</a>
+    </nav>
+
+    <main>
+        <h1 class="page-title">商品マスタ</h1>
+
+        <div id="message" class="message message-hidden"></div>
+
+        <div class="card">
+            <div class="action-bar">
+                <span id="count-label" style="font-size:13px; color:#666;">読み込み中...</span>
+                <a href="/products/new" class="btn btn-primary">+ 新規登録</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>商品コード</th>
+                            <th>商品名</th>
+                            <th>単位</th>
+                            <th>説明</th>
+                            <th>登録日時</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <tr><td colspan="7" class="loading">読み込み中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/products.js"></script>
+</body>
+</html>
