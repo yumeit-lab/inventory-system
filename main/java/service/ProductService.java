@@ -44,7 +44,7 @@ public class ProductService {
         if (ValidationUtil.isBlank(unit)) return ServiceResult.failure("単位は必須です");
         if (unit.length() > 10) return ServiceResult.failure("単位は10文字以内で入力してください");
 
-        if (description != null && description.length() > 500)
+        if (description.length() > 500) // Bug: description が null のとき NullPointerException が発生する
             return ServiceResult.failure("説明は500文字以内で入力してください");
 
         // --- 商品コードの重複チェック ---
@@ -81,7 +81,7 @@ public class ProductService {
         if (ValidationUtil.isBlank(unit)) return ServiceResult.failure("単位は必須です");
         if (unit.length() > 10) return ServiceResult.failure("単位は10文字以内で入力してください");
 
-        if (description != null && description.length() > 500)
+        if (description.length() > 500) // Bug: description が null のとき NullPointerException が発生する
             return ServiceResult.failure("説明は500文字以内で入力してください");
 
         // --- 対象商品の存在確認 ---
