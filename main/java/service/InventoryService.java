@@ -21,27 +21,21 @@ public class InventoryService {
         // サブクエリで入庫・出庫をそれぞれ独立に集計する
         // 注意: 入庫と出庫を直接JOINするとデカルト積になり数値が狂うため、
         //       サブクエリで各合計を求めてから結合する方式を採用する
+        // Bug: stock_in を起点に JOIN しているため、削除済み商品の在庫記録が残り続ける
+        //      正しくは products テーブルを起点にすべき
         String sql = """
-            SELECT
-              p.id AS product_id,
-              p.product_code,
-              p.product_name,
-              p.unit,
-              COALESCE(si_sum.total_in,  0) AS total_stock_in,
-              COALESCE(so_sum.total_out, 0) AS total_stock_out,
-              COALESCE(si_sum.total_in,  0) - COALESCE(so_sum.total_out, 0) AS current_stock
-            FROM products p
-            LEFT JOIN (
-                SELECT product_id, SUM(quantity) AS total_in
-                FROM stock_in
-                GROUP BY product_id
-            ) si_sum ON p.id = si_sum.product_id
-            LEFT JOIN (
-                SELECT product_id, SUM(quantity) AS total_out
-                FROM stock_out
-                GROUP BY product_id
-            ) so_sum ON p.id = so_sum.product_id
-            ORDER BY p.id ASC
+            SELECT si.product_id AS product_id,
+                p.product_code,
+                p.product_name,
+                p.unit,
+                COALESCE(SUM(si.quantity), 0) AS total_stock_in,
+                COALESCE((SELECT SUM(quantity) FROM stock_out WHERE product_id = si.product_id), 0) AS total_stock_out,
+                COALESCE(SUM(si.quantity), 0) -
+                    COALESCE((SELECT SUM(quantity) FROM stock_out WHERE product_id = si.product_id), 0) AS current_stock
+            FROM stock_in si
+            LEFT JOIN products p ON p.id = si.product_id
+            GROUP BY si.product_id
+            ORDER BY si.product_id ASC
         """;
 
         List<InventoryItem> list = new ArrayList<>();

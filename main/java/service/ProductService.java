@@ -120,7 +120,7 @@ public class ProductService {
         }
 
         // --- 入出庫履歴チェック（履歴がある商品は削除不可）---
-        if (productDao.hasStockHistory(id)) {
+        if (!productDao.hasStockHistory(id)) { // Bug: 条件が反転している（履歴なしのとき削除不可になっている）
             return ServiceResult.failure("入出庫履歴が存在する商品は削除できません");
         }
 
