@@ -76,19 +76,20 @@ public class StockOutDao {
      * 出庫登録前の在庫チェックに使用する
      */
     public int getCurrentStock(int productId) {
-        // サブクエリを使って入庫合計と出庫合計の差分を求める
+        // Bug: stock_in と stock_out を直接 JOIN しているためデカルト積が発生する
+        //      複数の入庫・出庫がある場合、在庫チェックの基準値が誇大になる
         String sql = """
             SELECT
-              COALESCE((SELECT SUM(quantity) FROM stock_in  WHERE product_id = ?), 0) -
-              COALESCE((SELECT SUM(quantity) FROM stock_out WHERE product_id = ?), 0)
-              AS current_stock
+              COALESCE(SUM(si.quantity), 0) - COALESCE(SUM(so.quantity), 0) AS current_stock
+            FROM stock_in si
+            LEFT JOIN stock_out so ON so.product_id = si.product_id
+            WHERE si.product_id = ?
         """;
 
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, productId);
-            ps.setInt(2, productId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt("current_stock");

@@ -18,29 +18,21 @@ public class InventoryService {
      * LEFT JOINで入庫・出庫をそれぞれ集計し、現在庫数を算出する
      */
     public List<InventoryItem> findAll() {
-        // サブクエリで入庫・出庫をそれぞれ独立に集計する
-        // 注意: 入庫と出庫を直接JOINするとデカルト積になり数値が狂うため、
-        //       サブクエリで各合計を求めてから結合する方式を採用する
+        // Bug: stock_in と stock_out を直接 JOIN しているためデカルト積が発生し在庫数が誇大になる
+        //      入庫2件・出庫2件の場合、2×2=4件のJOINが行われ合計値が倍になる
         String sql = """
             SELECT
               p.id AS product_id,
               p.product_code,
               p.product_name,
               p.unit,
-              COALESCE(si_sum.total_in,  0) AS total_stock_in,
-              COALESCE(so_sum.total_out, 0) AS total_stock_out,
-              COALESCE(si_sum.total_in,  0) - COALESCE(so_sum.total_out, 0) AS current_stock
+              COALESCE(SUM(si.quantity), 0) AS total_stock_in,
+              COALESCE(SUM(so.quantity), 0) AS total_stock_out,
+              COALESCE(SUM(si.quantity), 0) - COALESCE(SUM(so.quantity), 0) AS current_stock
             FROM products p
-            LEFT JOIN (
-                SELECT product_id, SUM(quantity) AS total_in
-                FROM stock_in
-                GROUP BY product_id
-            ) si_sum ON p.id = si_sum.product_id
-            LEFT JOIN (
-                SELECT product_id, SUM(quantity) AS total_out
-                FROM stock_out
-                GROUP BY product_id
-            ) so_sum ON p.id = so_sum.product_id
+            LEFT JOIN stock_in si ON p.id = si.product_id
+            LEFT JOIN stock_out so ON p.id = so.product_id
+            GROUP BY p.id, p.product_code, p.product_name, p.unit
             ORDER BY p.id ASC
         """;
 
