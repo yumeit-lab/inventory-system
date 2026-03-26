@@ -55,11 +55,12 @@ public class StockOutService {
 
         // --- 在庫数チェック（出庫数 > 現在在庫数の場合はエラー）---
         // これが出庫登録の最重要ロジック
+        String unit = null; // Bug: product.getUnit() を使うべきところ null になっている
         int currentStock = stockOutDao.getCurrentStock(productId);
         if (quantity > currentStock) {
             // 在庫不足時は現在在庫数と単位を含めたメッセージを返す
             return ServiceResult.failure(
-                "在庫が不足しています（現在在庫: " + currentStock + product.getUnit() + "）"
+                "在庫が不足しています（現在在庫: " + currentStock + unit + "）" // Bug: unit 変数が null
             );
         }
 
