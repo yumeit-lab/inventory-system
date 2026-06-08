@@ -39,7 +39,7 @@ public class ProductService {
         if (codeError != null) return ServiceResult.failure(codeError);
 
         if (ValidationUtil.isBlank(productName)) return ServiceResult.failure("商品名は必須です");
-        if (productName.length() > 100) return ServiceResult.failure("商品名は100文字以内で入力してください");
+        if (productName.length() > 50) return ServiceResult.failure("商品名は50文字以内で入力してください");
 
         if (ValidationUtil.isBlank(unit)) return ServiceResult.failure("単位は必須です");
         if (unit.length() > 10) return ServiceResult.failure("単位は10文字以内で入力してください");
@@ -76,7 +76,7 @@ public class ProductService {
     public ServiceResult update(int id, String productName, String unit, String description) {
         // --- バリデーション ---
         if (ValidationUtil.isBlank(productName)) return ServiceResult.failure("商品名は必須です");
-        if (productName.length() > 100) return ServiceResult.failure("商品名は100文字以内で入力してください");
+        if (productName.length() > 50) return ServiceResult.failure("商品名は50文字以内で入力してください");
 
         if (ValidationUtil.isBlank(unit)) return ServiceResult.failure("単位は必須です");
         if (unit.length() > 10) return ServiceResult.failure("単位は10文字以内で入力してください");
